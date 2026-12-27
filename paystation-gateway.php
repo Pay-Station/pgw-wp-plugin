@@ -99,9 +99,6 @@ function init_paystation_gateway_class()
 
             add_action('woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options'));
 
-            // Handle callback
-            add_action('init', array($this, 'check_paystation_response'));
-
             // Store fail_url in WordPress options
             update_option('paystation_fail_url', $this->fail_url);
 
@@ -220,14 +217,6 @@ function init_paystation_gateway_class()
             } else {
                 wc_add_notice(__('Payment failed:', 'woocommerce') . $result['message'], 'error');
                 return;
-            }
-        }
-
-        public function check_paystation_response()
-        {
-            if (isset($_GET['wc-api']) && $_GET['wc-api'] === 'wc_gateway_paystation') {
-                require_once PAYSTATION_PLUGIN_DIR . 'includes/paystation-process.php';
-                exit;
             }
         }
     }
